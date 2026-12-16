@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Трекер чтения</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<header class="shell">
+  <nav aria-label="Навигация">
+    <a href="/" aria-current="page">Трекер чтения</a>
+    <a href="/about.html">Об авторе</a>
+  </nav>
+</header>
+<main class="shell">
+  <div class="row heading">
+    <h1>Трекер чтения</h1>
+    <button id="add">＋ Новая запись</button>
+  </div>
+  <p id="error" role="alert"></p>
+  <div class="row period">
+    <div class="row">
+      <button class="secondary" id="prev" aria-label="Предыдущий период">←</button>
+      <strong id="caption"></strong>
+      <button class="secondary" id="next" aria-label="Следующий период">→</button>
+    </div>
+    <div class="row">
+      <button class="secondary" id="today">Сегодня</button>
+      <select id="period" aria-label="Период"><option value="month">Месяц</option><option value="week">Неделя</option></select>
+    </div>
+  </div>
+  <div class="stats panel" id="summary" aria-live="polite"></div>
+  <div class="columns">
+    <section class="panel">
+      <h2>Календарь чтения</h2>
+      <div id="calendar"></div>
+      <small>Под датой указаны прочитанные страницы</small>
+    </section>
+    <section class="panel">
+      <h2>Прогресс по книгам</h2>
+      <small>За всё время</small>
+      <div id="books"></div>
+    </section>
+  </div>
+  <div class="row heading">
+    <h2 id="count">Записи</h2>
+    <button class="secondary" hidden id="clear">Весь период</button>
+  </div>
+  <div id="list"></div>
+</main>
+<dialog id="modal" aria-labelledby="heading">
+  <form id="editor">
+    <h2 id="heading">Новая запись</h2>
+    <label>Название книги<input name="book_title" list="titles" required autofocus></label>
+    <datalist id="titles"></datalist>
+    <label>Дата чтения<input name="date" type="date" required></label>
+    <label>Прочитано за раз<input name="pages_read" type="number" min="1" required></label>
+    <label>Всего страниц в книге (необязательно)<input name="total_pages" type="number" min="1"></label>
+    <label>Заметки<textarea name="notes" rows="2"></textarea></label>
+    <p id="warning" role="alert"></p>
+    <div class="row"><button>Сохранить</button><button type="button" class="secondary" id="cancel">Отмена</button></div>
+  </form>
+</dialog>
+</body>
+</html>
